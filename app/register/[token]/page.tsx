@@ -91,7 +91,20 @@ export default function RegisterPage() {
       setFieldError("Couldn't complete your registration. Try again in a moment.")
       return
     }
-    setResult(data[0] as Result)
+    const row = data[0] as Result
+    setResult(row)
+    if (row?.status === 'registered' && row.registration_id && row.badge_token) {
+      fetch('/api/register/send-qr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          registrationId: row.registration_id,
+          badgeToken: row.badge_token,
+        }),
+      }).catch(() => {
+        // Non-blocking: registration is already confirmed
+      })
+    }
   }
 
   // Event branding above the form; the small label stays for the organiser's brand

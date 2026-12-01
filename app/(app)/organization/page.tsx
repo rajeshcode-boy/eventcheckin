@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { LOGO_RULES } from '@/lib/images'
 import ImageUpload from '@/components/ImageUpload'
 import UpgradeModal from '@/components/UpgradeModal'
+import OrganizationEmailCard from '@/components/OrganizationEmailCard'
 import { getPlanConfig, parsePlanTier, PlanTier } from '@/lib/plans'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -598,6 +599,9 @@ export default function OrganizationPage() {
           )}
         </Card>
       </div>
+
+      {/* Linked Email Sending Account */}
+      <OrganizationEmailCard organizationName={org.name} isAdmin={isAdmin} />
 
       {/* Danger Zone */}
       <Card className="rounded-3xl border border-destructive/30 bg-destructive/5 p-6 sm:p-8 shadow-xs">

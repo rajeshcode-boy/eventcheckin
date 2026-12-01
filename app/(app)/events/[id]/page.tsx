@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { QRCodeSVG } from 'qrcode.react'
 import RegistrationSettings, { RegistrationRow } from '@/components/RegistrationSettings'
+import EventEmailTab from '@/components/EventEmailTab'
 import { publicImageUrl } from '@/lib/storage'
 import { countryName } from '@/lib/countries'
 import EventDetailsStrip from '@/components/EventDetailsStrip'
@@ -39,6 +40,7 @@ import {
   Sparkles,
   Mic,
   Briefcase,
+  Mail,
 } from 'lucide-react'
 
 interface Event {
@@ -80,7 +82,7 @@ export default function EventDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
-  const [hubTab, setHubTab] = useState<'qr' | 'registration'>('qr')
+  const [hubTab, setHubTab] = useState<'qr' | 'registration' | 'emails'>('qr')
   const [userRole, setUserRole] = useState<EventRole | null>(null)
   const [togglingStatus, setTogglingStatus] = useState(false)
   const params = useParams()
@@ -702,6 +704,19 @@ export default function EventDetailPage() {
               <Share2 size={13} />
               <span>Public Registration & Team Links</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setHubTab('emails')}
+              className={cn(
+                'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
+                hubTab === 'emails'
+                  ? 'bg-card text-foreground shadow-xs font-bold'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              <Mail size={13} />
+              <span>Email &amp; QR Tickets</span>
+            </button>
           </div>
         </div>
 
@@ -784,6 +799,18 @@ export default function EventDetailPage() {
         {hubTab === 'registration' && (
           <div>
             <RegistrationSettings
+              eventUuid={event.id}
+              organizationId={event.organization_id}
+              registrations={registrations}
+              canManage={canManage}
+            />
+          </div>
+        )}
+
+        {/* TAB 3: ATTENDEE EMAILS & QR TICKETS */}
+        {hubTab === 'emails' && (
+          <div>
+            <EventEmailTab
               eventUuid={event.id}
               organizationId={event.organization_id}
               registrations={registrations}

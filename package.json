@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "linkedin:draft": "node scripts/linkedin-agent/draft.mjs",
+    "linkedin:publish": "node scripts/linkedin-agent/publish.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -24,6 +26,7 @@
     "lucide-react": "^1.62.0",
     "next": "^15.0.0",
     "next-themes": "^0.4.6",
+    "nodemailer": "^10.6.2",
     "nosleep.js": "^0.12.0",
     "papaparse": "^5.4.1",
     "pdf-lib": "^1.17.1",
@@ -45,6 +48,7 @@
     "@testing-library/jest-dom": "^6.1.5",
     "@testing-library/react": "^16.1.0",
     "@types/node": "^20.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
